@@ -1,0 +1,20 @@
+{
+  "name": "rag-clg-info",
+  "version": "1.0.0",
+  "description": "RAG-Based College Information Assistant",
+  "main": "server/index.js",
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client",
+    "seed": "node server/db/seed.js",
+    "server": "node server/index.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "build": "npm run build --prefix client"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "keywords": ["rag", "college-info", "llm", "vector-search", "sqlite"],
+  "author": "",
+  "license": "ISC"
+}
