@@ -6,7 +6,7 @@
 
 ## 🌐 Live Deployed Application
 
-- **Frontend Web Application**: Deployed on [Vercel](https://vercel.com)
+- **Frontend Web Application**: Deployed on [Vercel](https://rag-based-college-chatbot-five.vercel.app/)
 - **Backend REST API**: [https://college-rag-backend-xio2.onrender.com](https://college-rag-backend-xio2.onrender.com) (Deployed on [Render](https://render.com))
 
 ---
