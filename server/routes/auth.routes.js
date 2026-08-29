@@ -8,7 +8,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const router = express.Router();
-const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-rag-college-jwt-key-2026';
+const JWT_SECRET = process.env.JWT_SECRET || 'your_jwt_secret_key_change_in_production';
 
 // Register User
 router.post('/register', (req, res) => {

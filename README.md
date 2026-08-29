@@ -53,7 +53,7 @@ npm -v
 
 1. **Navigate to project directory**:
    ```bash
-   cd /Users/chandu_33/Documents/RAG-clg-info
+   cd RAG-clg-info
    ```
 
 2. **Install all dependencies** (Root, Backend, and Frontend):
@@ -73,7 +73,7 @@ cp .env.example .env
 *(Optional)* If you wish to use Google Gemini API or OpenAI for generation, add your API key to `.env`:
 ```env
 PORT=5001
-JWT_SECRET=super-secret-rag-college-jwt-key-2026
+JWT_SECRET=your_jwt_secret_key_change_in_production
 SIMILARITY_THRESHOLD=0.35
 TOP_K=5
 
