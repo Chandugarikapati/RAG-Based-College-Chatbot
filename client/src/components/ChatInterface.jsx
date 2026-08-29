@@ -14,6 +14,7 @@ import {
   ChevronUp,
   Trash2,
 } from 'lucide-react';
+import { API_BASE } from '../apiConfig.js';
 
 export default function ChatInterface({ token }) {
   const [conversations, setConversations] = useState([]);
@@ -29,7 +30,7 @@ export default function ChatInterface({ token }) {
 
   const fetchConversations = async () => {
     try {
-      const res = await fetch('/api/chat/conversations', {
+      const res = await fetch(`${API_BASE}/api/chat/conversations`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -47,7 +48,7 @@ export default function ChatInterface({ token }) {
   const fetchMessages = async (convId) => {
     if (!convId) return;
     try {
-      const res = await fetch(`/api/chat/conversations/${convId}/messages`, {
+      const res = await fetch(`${API_BASE}/api/chat/conversations/${convId}/messages`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();
@@ -77,7 +78,7 @@ export default function ChatInterface({ token }) {
 
   const createNewChat = async () => {
     try {
-      const res = await fetch('/api/chat/conversations', {
+      const res = await fetch(`${API_BASE}/api/chat/conversations`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -99,7 +100,7 @@ export default function ChatInterface({ token }) {
   const deleteChat = async (convId, e) => {
     e.stopPropagation();
     try {
-      const res = await fetch(`/api/chat/conversations/${convId}`, {
+      const res = await fetch(`${API_BASE}/api/chat/conversations/${convId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -131,7 +132,7 @@ export default function ChatInterface({ token }) {
       setTimeout(() => setRagStep('Searching college vector database...'), 300);
       setTimeout(() => setRagStep('Constructing grounded context & evaluating threshold...'), 600);
 
-      const res = await fetch('/api/chat/messages', {
+      const res = await fetch(`${API_BASE}/api/chat/messages`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -176,7 +177,7 @@ export default function ChatInterface({ token }) {
 
   const handleFeedback = async (messageId, rating) => {
     try {
-      await fetch('/api/chat/feedback', {
+      await fetch(`${API_BASE}/api/chat/feedback`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -4,6 +4,7 @@ import AuthModal from './components/AuthModal.jsx';
 import ChatInterface from './components/ChatInterface.jsx';
 import AdminDashboard from './components/AdminDashboard.jsx';
 import RagEvaluator from './components/RagEvaluator.jsx';
+import { API_BASE } from './apiConfig.js';
 
 export default function App() {
   const [token, setToken] = useState(localStorage.getItem('rag_token') || null);
@@ -14,7 +15,7 @@ export default function App() {
   const fetchCurrentUser = async (authToken) => {
     try {
       setLoadingUser(true);
-      const res = await fetch('/api/auth/me', {
+      const res = await fetch(`${API_BASE}/api/auth/me`, {
         headers: { Authorization: `Bearer ${authToken}` },
       });
       const data = await res.json();

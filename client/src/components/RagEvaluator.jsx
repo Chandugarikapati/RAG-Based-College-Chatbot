@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Play, CheckCircle, XCircle, ShieldCheck, Target, Award, RefreshCw, Zap } from 'lucide-react';
+import { API_BASE } from '../apiConfig.js';
 
 export default function RagEvaluator({ token }) {
   const [report, setReport] = useState(null);
@@ -8,7 +9,7 @@ export default function RagEvaluator({ token }) {
   const runEvaluation = async () => {
     setRunning(true);
     try {
-      const res = await fetch('/api/admin/eval', {
+      const res = await fetch(`${API_BASE}/api/admin/eval`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });

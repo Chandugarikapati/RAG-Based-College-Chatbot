@@ -13,6 +13,7 @@ import {
   Eye,
   ShieldCheck,
 } from 'lucide-react';
+import { API_BASE } from '../apiConfig.js';
 
 export default function AdminDashboard({ token }) {
   const [analytics, setAnalytics] = useState(null);
@@ -37,8 +38,8 @@ export default function AdminDashboard({ token }) {
     try {
       setLoading(true);
       const [analyticsRes, docsRes] = await Promise.all([
-        fetch('/api/admin/analytics', { headers: { Authorization: `Bearer ${token}` } }),
-        fetch('/api/documents', { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(`${API_BASE}/api/admin/analytics`, { headers: { Authorization: `Bearer ${token}` } }),
+        fetch(`${API_BASE}/api/documents`, { headers: { Authorization: `Bearer ${token}` } }),
       ]);
 
       const analyticsData = await analyticsRes.json();
@@ -74,7 +75,7 @@ export default function AdminDashboard({ token }) {
     formData.append('version', version);
 
     try {
-      const res = await fetch('/api/documents/upload', {
+      const res = await fetch(`${API_BASE}/api/documents/upload`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
         body: formData,
@@ -96,7 +97,7 @@ export default function AdminDashboard({ token }) {
 
   const handleReprocess = async (docId) => {
     try {
-      await fetch(`/api/documents/${docId}/reprocess`, {
+      await fetch(`${API_BASE}/api/documents/${docId}/reprocess`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -109,7 +110,7 @@ export default function AdminDashboard({ token }) {
   const handleDeleteDoc = async (docId) => {
     if (!window.confirm('Are you sure you want to delete this document and all vector chunks?')) return;
     try {
-      await fetch(`/api/documents/${docId}`, {
+      await fetch(`${API_BASE}/api/documents/${docId}`, {
         method: 'DELETE',
         headers: { Authorization: `Bearer ${token}` },
       });
@@ -121,7 +122,7 @@ export default function AdminDashboard({ token }) {
 
   const inspectChunks = async (docId) => {
     try {
-      const res = await fetch(`/api/documents/${docId}`, {
+      const res = await fetch(`${API_BASE}/api/documents/${docId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       const data = await res.json();

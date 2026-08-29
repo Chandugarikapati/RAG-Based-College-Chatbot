@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { LogIn, UserPlus, ShieldAlert, Sparkles } from 'lucide-react';
+import { API_BASE } from '../apiConfig.js';
 
 export default function AuthModal({ onLoginSuccess }) {
   const [isRegister, setIsRegister] = useState(false);
@@ -15,7 +16,7 @@ export default function AuthModal({ onLoginSuccess }) {
     setError(null);
     setLoading(true);
 
-    const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
+    const endpoint = isRegister ? `${API_BASE}/api/auth/register` : `${API_BASE}/api/auth/login`;
     const payload = isRegister ? { email, password, name, role } : { email, password };
 
     try {
